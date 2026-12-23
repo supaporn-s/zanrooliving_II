@@ -3787,7 +3787,7 @@ Object.assign(SCEN,{5:()=>{setPersona('p1');se.view='inbox';const x=S.tickets.fi
 /* ===== v2.13: language on the LINE-users row, fewer sample tickets ===== */
 renderShell=function(){
   document.documentElement.lang=LANG;
-  document.getElementById('hdr').innerHTML=`<div class="brand"><b class="zolves">Zolves</b><span class="ztag">${tx('h.tag')}</span>
+  document.getElementById('hdr').innerHTML=`<div class="brand"><b class="zolves">Zolves</b>
     <div class="svc">${[1,2,3,4,5,6].map(i=>`<span>${tx('svc.'+i)}</span>`).join('')}</div></div>`;
   document.getElementById('strip-line').innerHTML=`<span>${tx('pane.line')}</span>`;
 };
