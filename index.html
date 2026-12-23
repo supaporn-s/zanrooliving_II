@@ -742,6 +742,13 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .resetrow{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
 .crow .lang{flex:none}
 .tryrow .rbtns{display:flex;gap:8px;flex:none}
+.cleanrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cleanrow>span:first-child{flex:1;min-width:220px}
+.cleanrow .rbtns{display:flex;gap:8px;flex:none}
+#se .adm-top nav button>span:not(.badge){display:inline!important}
+#se .adm-top nav button{padding:7px 12px}
+#se .adm-top{flex-wrap:wrap}
+#se .adm-top nav{flex:1 1 auto;flex-wrap:wrap;overflow:visible}
 .cmp .cnt{justify-self:end;font-size:10.5px;color:var(--muted)}
 </style>
 
@@ -1477,7 +1484,7 @@ function renderCtrl(){
     </div>
     ${editor}
     ${S.mode==='demo'?`<div class="tryrow"><span class="lbl">${tx('c.try')}</span>${[1,2,3,4,5,6].map(n=>`<button class="sc" data-a="scen" data-n="${n}" ${need[n].every(id=>P(id))?'':'disabled'}><i>${n}</i>${tx('sc.'+n)}</button>`).join('')}<span class="grow"></span><span class="rbtns"><button class="btn sm" data-a="reset">${tx('reset')}</button><button class="btn sm danger" data-a="resetAll">${tx('reset.all')}</button></span></div>`
-      :`<div class="note">${tx('clean.note')}</div>`}${S.mode==='demo'?'':`<div class="resetrow"><button class="btn sm" data-a="reset">${tx('reset')}</button><button class="btn sm danger" data-a="resetAll">${tx('reset.all')}</button></div>`}`);
+      :`<div class="note cleanrow"><span>${tx('clean.note')}</span><span class="rbtns"><button class="btn sm" data-a="reset">${tx('reset')}</button><button class="btn sm danger" data-a="resetAll">${tx('reset.all')}</button></span></div>`}`);
 }
 const SCEN={
   1:()=>{setPersona('p1');ph.rtype='app';openPage('repair','ap1');adm.tab='req'},
